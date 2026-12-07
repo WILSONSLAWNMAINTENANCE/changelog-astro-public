@@ -50,3 +50,16 @@ key here that can write to this one repository and nothing else. Nothing to run 
 
 The built pages then arrive here as one ordinary commit. This file, `README.md` and the two licences are the twin's
 own: the sync never touches them.
+
+## 7. Private vulnerability reporting, and a description
+
+The organisation's `SECURITY.md` sends reports to the button this switches on (the **Security** tab, **Report a
+vulnerability**):
+
+```sh
+! gh api -X PUT repos/WILSONSLAWNMAINTENANCE/changelog-astro-public/private-vulnerability-reporting --silent
+```
+
+```sh
+! gh repo edit WILSONSLAWNMAINTENANCE/changelog-astro-public --description "The AstroLog of Wilson's Lawn Maintenance: everything done to the business's home on GitHub, in plain words. Built pages only, copied by a machine; nobody edits it by hand." --homepage https://wilsonslawnmaintenance.github.io/changelog-astro-public/
+```
