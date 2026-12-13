@@ -1,0 +1,131 @@
+/* The look of the AstroLog of Wilson's Lawn Maintenance for the arrival kit: the site's own materials.
+   Every value below is read from the site's one stylesheet (wilsonslawnmaintenance.github.io, site.css):
+   its day (a pale-green ground, deep-green words, lime) and its night (a dark ground, light words, bright
+   lime), and its sun, the small amber mark the site puts under the month you are in. The organisation's
+   tone row (Lime: primary 65a30d, deep 365314, mid 4d7c0f, tint ecfccb) is the same family.
+
+   Modes are set on attribute selectors, so a card in the welcome guide can preview a scheme by carrying
+   data-theme itself. --primary, --mid, --sun and --focus are this home's own tokens. Measured: words are
+   at least 13:1 on their ground in both schemes, notes and links at least 4.5:1. */
+
+:root,
+[data-theme="day"] {
+  --background: #f7fbf0; /* the site's ground */
+  --foreground: #1a2e0a; /* the site's ink, 13.9:1 */
+  --heading: #1a2e0a;
+  --muted: #4d6b2a; /* the site's soft, 5.8:1 */
+  --surface: #ffffff; /* the site's card */
+  --surface-muted: #ecfccb; /* the tint */
+  --border: #d9ecb8; /* the site's line */
+  --accent: #4d7c0f; /* the site's links, 4.8:1 */
+  --accent-strong: #365314;
+  --on-accent: #ffffff;
+  --primary: #65a30d;
+  --mid: #4d7c0f;
+  --sun: #f59e0b;
+  --focus: #65a30d;
+  --scrim: rgba(247, 251, 240, 0.78);
+  --arr-backdrop: rgba(26, 46, 10, 0.36);
+  color-scheme: light;
+}
+
+[data-theme="night"] {
+  --background: #0b0f08; /* the site's night ground */
+  --foreground: #ecf1e6; /* 16.8:1 */
+  --heading: #ecf1e6;
+  --muted: #a9b89c; /* 9.2:1 */
+  --surface: #151b11; /* the site's night card */
+  --surface-muted: #1c2614; /* the night tint */
+  --border: #2b352a;
+  --accent: #a3e635; /* bright lime, 12.8:1 */
+  --accent-strong: #bef264;
+  --on-accent: #0b0f08;
+  --primary: #84cc16;
+  --mid: #65a30d;
+  --sun: #fbbf24;
+  --focus: #84cc16;
+  --scrim: rgba(11, 15, 8, 0.72);
+  --arr-backdrop: rgba(5, 7, 4, 0.72);
+  color-scheme: dark;
+}
+
+/* Shared by both schemes. The site's one family, the type the visitor's own device carries: Helvetica
+   Neue, Helvetica, then Arial. Nothing is downloaded for it. Headings are heavy (800) and tight, as on
+   the site. There is no monospace face: --font-mono is the device's own. */
+:root,
+[data-theme] {
+  --font-heading: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --heading-settings: normal;
+  --body-leading: 1.6;
+  --perf: var(--border);
+  /* The strip on a scheme's card in the welcome guide: the site's mown rows, two greens in turn. */
+  --ink: repeating-linear-gradient(90deg, #4d7c0f 0 28px, #65a30d 28px 56px);
+}
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* ── shape: the site's soft corners. Cards round at 14px, buttons and chips are pills. ────────── */
+:root {
+  --arr-radius: 14px;
+}
+.arr-card-ink {
+  background-size: auto;
+}
+
+/* ── a hairline where the kit draws a rule ────────────────────────────────────────────────── */
+.arr-rule {
+  height: 1px;
+  background: var(--border);
+}
+.arr-people:not(.arr-people-compact),
+.arr-latest {
+  border: 1px solid var(--border);
+  border-radius: var(--arr-radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.arr-people:not(.arr-people-compact) > li + li,
+.arr-latest > li + li {
+  border-top: 1px solid var(--border);
+}
+.arr-latest a:hover {
+  background: var(--surface-muted);
+}
+
+/* ── the current page in the menu: the tint behind its name, as on the site's own bar ───────── */
+:root:not([data-contrast="more"]) .arr-nav-a[aria-current="page"],
+:root:not([data-contrast="more"]) .arr-nav-a.is-current {
+  background: var(--surface-muted);
+  color: var(--accent);
+}
+/* "You are here" on the map is the site's sun: the mark it puts under the month you are in. */
+.arr-map-card.is-here {
+  box-shadow: inset 0 -4px 0 var(--sun), inset 0 0 0 1px var(--border);
+}
+
+/* ── focus is the site's own ring, lime, on everything the kit draws ──────────────────────── */
+:is(.arr-chip, .arr-swatch, .arr-x, .arr-btn, .arr-link, .arr-nav-a, .arr-nav-row, .arr-foot-a, .arr-menu-news, .arr-map-card, .arr-input, .arr-strip-btn):focus-visible,
+.arr-opt:has(:focus-visible),
+.arr-switch > :focus-visible + .arr-switch-track {
+  outline-color: var(--focus);
+}
+
+/* Christopher W's tile, wherever the kit draws a person (the People section, the credit under each entry, the guide,
+   the ledger): his own GitHub profile picture, a copy kept with these pages (assets/people/christopher.jpg, 160 px,
+   the same copy his other records keep: fetched once from his GitHub profile on 12 December 2026 and made small).
+   It is here on his own word of 12 December 2026, and it is his own. Nothing is asked of another site. It is round,
+   like every tile here; the sprout the kit would draw for him is hidden under it. */
+arrival-avatar[name="Christopher W"],
+arrival-avatar[name="Christopher W"]:not(:defined) {
+  border-radius: 50%;
+  background: url("../assets/people/christopher.jpg") center / cover no-repeat;
+}
+arrival-avatar[name="Christopher W"] .arr-avatar-img {
+  opacity: 0;
+}
