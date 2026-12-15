@@ -1,4 +1,4 @@
-/* The arrival config of the AstroLog of Wilson's Lawn Maintenance, read by arrival.js (kit v1.5.2).
+/* The arrival config of the AstroLog of Wilson's Lawn Maintenance, read by arrival.js (kit v1.7.1).
    Served by this AstroLog itself (https://wilsonslawnmaintenance.github.io/changelog-astro-public/arrival/):
    the site draws its own bar its own way and has no /arrival/ folder to share.
 
@@ -209,6 +209,7 @@
 
     words: {
       enter: "Come in",
+      welcomeAgainNote: "The scheme, motion and contrast can be chosen again at any time: Welcome, at the foot of every page and in the cookie's card, opens this choice again.",
       light: "Scheme",
       drawer: "Scheme & motion",
       lightTitle: "Pick a scheme",
